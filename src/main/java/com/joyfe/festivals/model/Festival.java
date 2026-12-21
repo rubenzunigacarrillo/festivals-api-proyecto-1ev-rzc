@@ -8,16 +8,22 @@ public record Festival(Long id, String name, String city, String country, Festiv
             throw new IllegalArgumentException("El festival necesita un id");
         }
         if(name == null || name.isBlank()) {
-            throw new IllegalArgumentException("El festival necesita una nombre");
+            throw new IllegalArgumentException("El festival necesita un nombre");
         }
         if(city == null || city.isBlank() || country == null || country.isBlank()) {
             throw new IllegalArgumentException("El festival necesita una ubicación");
         }
+        if (genre == null) {
+            throw new IllegalArgumentException("El festival necesita un género");
+        }
         if (startDateTime == null || endDateTime == null) {
             throw new IllegalArgumentException("El festival necesita fecha de inicio y fecha de fin");
         }
-        if (endDateTime.isBefore(startDateTime)) {
+        if (!endDateTime.isAfter(startDateTime)) {
             throw new IllegalArgumentException("La fecha de fin no puede ser anterior a la de inicio");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo");
         }
 
         name = name.strip();

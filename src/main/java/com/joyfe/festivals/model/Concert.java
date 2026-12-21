@@ -14,10 +14,16 @@ public record Concert(Long id, String artist, Long festivalId, FestivalStage sta
         if(artist == null || artist.isBlank()) {
             throw new IllegalArgumentException("El concierto necesita un artista");
         }
+        if (stage == null) {
+            throw new IllegalArgumentException("El concierto necesita un escenario");
+        }
+        if (genre == null) {
+            throw new IllegalArgumentException("El concierto necesita un género");
+        }
         if (startDateTime == null || endDateTime == null) {
             throw new IllegalArgumentException("El concierto necesita una fecha de inicio y fecha de fin");
         }
-        if (endDateTime.isBefore(startDateTime)) {
+        if (!endDateTime.isAfter(startDateTime)) {
             throw new IllegalArgumentException("La fecha de fin no puede ser anterior a la de inicio");
         }
 
