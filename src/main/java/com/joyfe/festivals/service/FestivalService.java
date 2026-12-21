@@ -38,8 +38,16 @@ public class FestivalService {
         if (festivalRepository.findByName(request.name()).isPresent()) {
             throw new FestivalNameAlreadyExistsException(request.name());
         }
-        Festival saved = festivalMapper.toEntity(festivalRepository.nextId(), request);
+        Festival saved = festivalRepository.save(festivalMapper.toEntity(festivalRepository.nextId(), request));
         return festivalMapper.toResponse(saved);
+    }
+
+    public FestivalResponse replace(Long id, FestivalRequest request) {
+        getFestival(id);
+        if(festivalRepository.findByName(request.name()).filter(f -> !f.id().equals(id)).isPresent()) {
+            throw new FestivalNameAlreadyExistsException(request.name());
+        }
+        return festivalMapper.toResponse(festivalRepository.save(festivalMapper.toEntity(id, request)));
     }
 
     public void delete(Long id) {
