@@ -4,9 +4,11 @@ Autor: Rubén Zúñiga Carrillo · 2º DAW · DWES · Proyecto 1
 Esta API permite gestionar festivales de música y los conciertos que van a participar en ellos.
 El recurso principal es el festival (nombre, ciudad, país, género, fecha-hora inicio, fecha-hora fin, precio) y el secundario es el concierto (artista, escenario, género, fecha-hora inicio, fecha-hora fin).
 Un concierto pertenece a un festival (almacena festivalId), y un festival puede tener varios conciertos.
+
 # Cómo arrancarla
 ./mvnw spring-boot:run (en PowerShell: .\mvnw.cmd spring-boot:run)
-La API queda en http: /localhost:8080. Los datos de ejemplo se cargan al arrancar.
+La API queda en `http://localhost:8080`. Los datos de ejemplo se cargan al arrancar.
+
 # Endpoints
 | Método | Ruta                   | Qué hace | Respuestas |
 |--------|------------------------|----------|------------|
@@ -19,7 +21,7 @@ La API queda en http: /localhost:8080. Los datos de ejemplo se cargan al arranca
 | GET | /api/v1/concerts?stage=MAIN&festivalId=1 | Listar conciertos (filtros opcionales) | 200|
 | POST | /api/v1/concerts | Crear un concierto | 201, 400, 404, 409|
 | GET | /api/v1/concerts/{id} | Obtener un concierto | 200, 404|
-| PUT | /api/v1/concerts/{id} | Reemplaza los datos de un concierto | 204, 400, 404, 409 |
+| PUT | /api/v1/concerts/{id} | Reemplaza los datos de un concierto | 200, 400, 404, 409 |
 | DELETE | /api/v1/concerts/{id} | Borrar un concierto | 204, 404|
 
 # Reglas de negocio
@@ -36,6 +38,7 @@ La API queda en http: /localhost:8080. Los datos de ejemplo se cargan al arranca
 
 # Ampliaciones hechas
 - Dos filtros en el recurso secundario (concerts). Permite filtrar por escenario y por festival.
+- Recurso secundario (concerts) con PUT implementado.
 
 # Decisiones
 El recurso principal no tiene un LocalDate, si no dos LocalDateTime. Es así debido a que voy a controlar las horas de inicio y fin de cada concierto en base a dos cosas:
