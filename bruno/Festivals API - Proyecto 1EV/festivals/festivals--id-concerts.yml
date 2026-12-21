@@ -1,0 +1,114 @@
+info:
+  name: festivals/:id/concerts
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: localhost:8080/api/v1/festivals/:id/concerts
+  params:
+    - name: id
+      value: "2"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: localhost:8080/api/v1/festivals/:id/concerts
+      method: GET
+      params:
+        - name: id
+          value: "2"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json
+        - name: content-length
+          value: "648"
+        - name: date
+          value: Mon, 21 Dec 2026 22:26:48 GMT
+        - name: keep-alive
+          value: timeout=60
+        - name: connection
+          value: keep-alive
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 4,
+              "artist": "Twenty One Pilots",
+              "festivalId": 2,
+              "festivalName": "All Points East 2026",
+              "stage": "MAIN",
+              "genre": "OTHER",
+              "startDateTime": "2026-08-30T20:00:00",
+              "endDateTime": "2026-08-30T22:50:00",
+              "state": "Finalizado"
+            },
+            {
+              "id": 5,
+              "artist": "LCD Soundsystem",
+              "festivalId": 2,
+              "festivalName": "All Points East 2026",
+              "stage": "MAIN",
+              "genre": "INDIE",
+              "startDateTime": "2026-08-22T20:30:00",
+              "endDateTime": "2026-08-22T22:30:00",
+              "state": "Finalizado"
+            },
+            {
+              "id": 6,
+              "artist": "Kaytranada",
+              "festivalId": 2,
+              "festivalName": "All Points East 2026",
+              "stage": "TENT",
+              "genre": "ELECTRONIC",
+              "startDateTime": "2026-08-22T21:00:00",
+              "endDateTime": "2026-08-22T22:30:00",
+              "state": "Finalizado"
+            }
+          ]
+  - name: "404"
+    request:
+      url: localhost:8080/api/v1/festivals/:id/concerts
+      method: GET
+      params:
+        - name: id
+          value: "55"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: content-type
+          value: application/json
+        - name: transfer-encoding
+          value: chunked
+        - name: date
+          value: Mon, 21 Dec 2026 22:27:12 GMT
+        - name: keep-alive
+          value: timeout=60
+        - name: connection
+          value: keep-alive
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "2026-12-21T22:27:12.522Z",
+            "status": 404,
+            "error": "Not Found",
+            "message": "No existe ningún festival con el id 55",
+            "path": "/api/v1/festivals/55/concerts"
+          }

@@ -1,0 +1,31 @@
+info:
+  name: replace concert by id - 404
+  type: http
+  seq: 12
+
+http:
+  method: PUT
+  url: localhost:8080/api/v1/concerts/:id
+  params:
+    - name: id
+      value: "999"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "artist": "Ren",
+        "festivalId": 2,
+        "stage": "MAIN",
+        "genre": "OTHER",
+        "startDateTime": "2026-08-30T18:30:00",
+        "endDateTime": "2026-08-30T19:45:00"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

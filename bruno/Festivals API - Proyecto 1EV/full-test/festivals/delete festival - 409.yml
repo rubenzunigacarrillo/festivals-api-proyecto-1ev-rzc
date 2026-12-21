@@ -1,0 +1,20 @@
+info:
+  name: delete festival - 409
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: localhost:8080/api/v1/festivals/:id
+  params:
+    - name: id
+      value: "1"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

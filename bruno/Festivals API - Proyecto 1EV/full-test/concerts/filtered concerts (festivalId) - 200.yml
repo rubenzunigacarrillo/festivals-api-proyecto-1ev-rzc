@@ -1,0 +1,24 @@
+info:
+  name: filtered concerts (festivalId) - 200
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: localhost:8080/api/v1/concerts?festivalId=1
+  params:
+    - name: stage
+      value: MAIN
+      type: query
+      disabled: true
+    - name: festivalId
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
