@@ -50,4 +50,10 @@ public class ConcertController {
     public void delete(@PathVariable Long id) {
         concertService.delete(id);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ConcertResponse> replace(@PathVariable Long id, @RequestBody ConcertRequest request) {
+        return ResponseEntity.ok(concertService.replace(id, request));
+    }
+
 }
