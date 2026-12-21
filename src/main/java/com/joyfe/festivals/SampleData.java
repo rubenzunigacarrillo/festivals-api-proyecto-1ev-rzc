@@ -18,6 +18,7 @@ public final class SampleData {
         festivals.save(new Festival(festivals.nextId(), "Primavera Sound 2027", "Barcelona", "Spain", FestivalGenre.MIXED, LocalDateTime.of(2027, 6, 3, 16, 0), LocalDateTime.of(2027, 6, 6, 6, 0), 265));
         festivals.save(new Festival(festivals.nextId(), "Resurrection Fest 2027", "Viveiro", "Spain", FestivalGenre.METAL, LocalDateTime.of(2027, 7, 1, 14, 0), LocalDateTime.of(2027, 7, 4, 3, 0), 189));
         festivals.save(new Festival(festivals.nextId(), "Tomorrowland 2027", "Boom", "Belgium", FestivalGenre.ELECTRONIC, LocalDateTime.of(2027, 7, 16, 12, 0), LocalDateTime.of(2027, 7, 18, 23, 59), 355));
+        festivals.save(new Festival(festivals.nextId(), "Tomorrowland 2028", "Boom", "Belgium", FestivalGenre.ELECTRONIC, LocalDateTime.of(2028, 7, 16, 12, 0), LocalDateTime.of(2028, 7, 18, 23, 59), 375));
         // Long id, String artist, Long festivalId, FestivalStage stage, ConcertGenre genre, LocalDateTime startDateTime, LocalDateTime endDateTime
         // 1L - Mad Cool 2026 (Madrid)
         concerts.save(new Concert(concerts.nextId(), "Twenty One Pilots", 1L, FestivalStage.MAIN, ConcertGenre.OTHER, LocalDateTime.of(2026, 6, 12, 0, 20), LocalDateTime.of(2026, 6, 12, 2, 0)));
