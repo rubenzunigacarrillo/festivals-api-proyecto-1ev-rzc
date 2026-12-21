@@ -1,12 +1,16 @@
 package com.joyfe.festivals.service;
 
+import com.joyfe.festivals.dto.ConcertResponse;
 import com.joyfe.festivals.dto.FestivalRequest;
 import com.joyfe.festivals.dto.FestivalResponse;
 import com.joyfe.festivals.dto.FestivalSummaryResponse;
+import com.joyfe.festivals.exception.FestivalHasConcertsException;
 import com.joyfe.festivals.exception.FestivalNameAlreadyExistsException;
 import com.joyfe.festivals.exception.FestivalNotFoundException;
+import com.joyfe.festivals.mapper.ConcertMapper;
 import com.joyfe.festivals.mapper.FestivalMapper;
 import com.joyfe.festivals.model.Festival;
+import com.joyfe.festivals.repository.ConcertRepository;
 import com.joyfe.festivals.repository.FestivalRepository;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +21,14 @@ public class FestivalService {
 
     private final FestivalRepository festivalRepository;
     private final FestivalMapper festivalMapper;
+    private final ConcertRepository concertRepository;
+    private final ConcertMapper concertMapper;
 
-    public FestivalService(FestivalRepository festivalRepository, FestivalMapper festivalMapper) {
+    public FestivalService(FestivalRepository festivalRepository, FestivalMapper festivalMapper, ConcertRepository concertRepository, ConcertMapper concertMapper) {
         this.festivalRepository = festivalRepository;
         this.festivalMapper = festivalMapper;
+        this.concertRepository = concertRepository;
+        this.concertMapper = concertMapper;
     }
 
     public List<FestivalSummaryResponse> findAll(String country) {
@@ -52,13 +60,19 @@ public class FestivalService {
 
     public void delete(Long id) {
         getFestival(id);
-        // TODO: validate 0 concerts in festival
+        if(!concertRepository.findByFestivalId(id).isEmpty()) {
+            throw new FestivalHasConcertsException(id);
+        }
 
         festivalRepository.deleteById(id);
     }
 
-    // TODO: return concerts of festival
-//    public List<Concert> concertsOf(Long festivalId) {}
+    public List<ConcertResponse> concertsOf(Long festivalId) {
+        Festival festival = getFestival(festivalId);
+        return concertRepository.findByFestivalId(festivalId).stream()
+                .map(concert -> concertMapper.toResponse(concert, festival))
+                .toList();
+    }
 
     private Festival getFestival(Long id) {
         return festivalRepository.findById(id)
