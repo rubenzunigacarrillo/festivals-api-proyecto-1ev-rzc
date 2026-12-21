@@ -1,5 +1,6 @@
 package com.joyfe.festivals.controller;
 
+import com.joyfe.festivals.dto.ConcertResponse;
 import com.joyfe.festivals.dto.FestivalRequest;
 import com.joyfe.festivals.dto.FestivalResponse;
 import com.joyfe.festivals.dto.FestivalSummaryResponse;
@@ -52,4 +53,10 @@ public class FestivalController {
     public void delete(@PathVariable Long id) {
         festivalService.delete(id);
     }
+
+    @GetMapping("/{id}/concerts")
+    public List<ConcertResponse> getConcerts(@PathVariable Long id) {
+        return festivalService.concertsOf(id);
+    }
+
 }
