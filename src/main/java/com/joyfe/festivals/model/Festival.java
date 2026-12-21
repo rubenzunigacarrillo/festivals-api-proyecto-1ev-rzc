@@ -25,14 +25,14 @@ public record Festival(Long id, String name, String city, String country, Festiv
         country = country.strip();
     }
 
-    public String state() {
+    public EventState state() {
         LocalDateTime now = LocalDateTime.now();
         if(now.isBefore(startDateTime)) {
-            return EventState.UPCOMING.getLabel();
+            return EventState.UPCOMING;
         }
         if(now.isBefore(endDateTime)) {
-            return EventState.IN_PROGRESS.getLabel();
+            return EventState.IN_PROGRESS;
         }
-        return EventState.FINISHED.getLabel();
+        return EventState.FINISHED;
     }
 }

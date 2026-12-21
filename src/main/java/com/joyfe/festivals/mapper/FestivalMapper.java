@@ -17,11 +17,11 @@ public class FestivalMapper {
 
     public FestivalResponse toResponse(Festival festival) {
         return new FestivalResponse(festival.id(), festival.name(), festival.city(), festival.country()
-                , festival.genre(), festival.startDateTime(), festival.endDateTime(), festival.price()
+                , festival.genre(), festival.startDateTime(), festival.endDateTime(), festival.price(), festival.state()
         );
     }
 
     public FestivalSummaryResponse toSummary(Festival festival) {
-        return new FestivalSummaryResponse(festival.id(), festival.name(), festival.country(), festival.startDateTime());
+        return new FestivalSummaryResponse(festival.id(), festival.name(), festival.country(), festival.startDateTime(), festival.state());
     }
 }
