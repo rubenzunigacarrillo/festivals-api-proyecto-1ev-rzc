@@ -23,6 +23,13 @@ public class InMemoryFestivalRepository implements FestivalRepository {
     }
 
     @Override
+    public Optional<Festival> findByName(String name) {
+        return festivals.values().stream()
+                .filter(f -> f.name().equalsIgnoreCase(name))
+                .findFirst();
+    }
+
+    @Override
     public Festival save(Festival festival) {
         return festivals.put(festival.id(), festival);
     }
