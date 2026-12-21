@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: Projecto-EV1-RZC
+  web:
+    error:
+      include-stacktrace: never
