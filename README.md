@@ -12,24 +12,26 @@ La API queda en `http://localhost:8080`. Los datos de ejemplo se cargan al arran
 # Endpoints
 | Método | Ruta                   | Qué hace | Respuestas |
 |--------|------------------------|----------|------------|
-| GET    | /api/v1/festivals?country=Spain | Listar los festivales | 200|
-| POST   | /api/v1/festivals | Crear un festival | 201, 409|
-| GET    | /api/v1/festivals/{id} | Obtener un festival | 200, 404|
+| GET    | /api/v1/festivals?country=Spain | Listar los festivales | 200 |
+| POST   | /api/v1/festivals | Crear un festival | 201, 409 |
+| GET    | /api/v1/festivals/{id} | Obtener un festival | 200, 404 |
 | PUT  | /api/v1/festivals/{id} | Reemplaza los datos de un festival | 200, 404, 409 |
-| DELETE | /api/v1/festivals/{id} | Eliminar un festival | 204, 404, 409|
-| GET | /api/v1/festivals/{id}/concerts | Listar los conciertos de un festival | 200, 404|
-| GET | /api/v1/concerts?stage=MAIN&festivalId=1 | Listar conciertos (filtros opcionales) | 200|
-| POST | /api/v1/concerts | Crear un concierto | 201, 400, 404, 409|
-| GET | /api/v1/concerts/{id} | Obtener un concierto | 200, 404|
+| DELETE | /api/v1/festivals/{id} | Eliminar un festival | 204, 404, 409 |
+| GET | /api/v1/festivals/{id}/concerts | Listar los conciertos de un festival | 200, 404 |
+| GET | /api/v1/festivals/{id}/stats | Mostrar resumen de un festival | 200, 404 |
+| GET | /api/v1/concerts?stage=MAIN&festivalId=1 | Listar conciertos (filtros opcionales) | 200 |
+| POST | /api/v1/concerts | Crear un concierto | 201, 400, 404, 409 |
+| GET | /api/v1/concerts/{id} | Obtener un concierto | 200, 404 |
 | PUT | /api/v1/concerts/{id} | Reemplaza los datos de un concierto | 200, 400, 404, 409 |
-| DELETE | /api/v1/concerts/{id} | Borrar un concierto | 204, 404|
+| DELETE | /api/v1/concerts/{id} | Borrar un concierto | 204, 404 |
 
 # Reglas de negocio
 - 400 cuando se crea un concierto con datos incorrectos.
 - 400 cuando se crea o modifica un concierto cuya fecha-hora de fin no es posterior a la de inicio.
 - 400 cuando se crea o modifica un concierto cuya fecha-hora no están dentro del horario del festival.
-- 404 cuando se pide, modifica o borra un festival o concierto que no existe.
-- 404 cuando se crea un concierto en un festival que no existe.
+- 404 cuando se pide, modifica o borra un festival o concierto no existente.
+- 404 cuando se piden estadisticas de un festival no existente.
+- 404 cuando se crea un concierto en un festival no existente.
 - 409 cuando se crea un festival con un nombre ya existente.
 - 409 cuando se modifica un festival ya existente con un nombre que ya está en uso.
 - 409 cuando se intenta borrar un festival que tiene conciertos.
@@ -39,13 +41,16 @@ La API queda en `http://localhost:8080`. Los datos de ejemplo se cargan al arran
 # Ampliaciones hechas
 - Dos filtros en el recurso secundario (concerts). Permite filtrar por escenario y por festival.
 - Recurso secundario (concerts) con PUT implementado.
+- Resumen (Estadísticas) para el recurso principal (festivals).
+  - Resumen de festival: festivalId, festivalName, totalConcerts, concertsByStage, concertsByGenre y state
 
 # Decisiones
-El recurso principal no tiene un LocalDate, si no dos LocalDateTime. Es así debido a que voy a controlar las horas de inicio y fin de cada concierto en base a dos cosas:
+El recurso principal no tiene un LocalDate, si no dos LocalDateTime. Es así debido a que voy a controlar las horas de inicio y fin de cada concierto en base a:
 - El tiempo que haya disponible en el festival
-- Solapamiento entre conciertos y escenarios
+- El solapamiento entre conciertos y escenarios
 
-- Filtro opcional en recurso principal (festivals). Permite filtrar por país.
-- Devolver el estado de un concierto (Próximamente, En curso, Finalizado) 
+Filtro opcional en recurso principal (festivals). Permite filtrar por país.
+
+Devolver el estado de un concierto (Próximamente, En curso, Finalizado) 
 
 

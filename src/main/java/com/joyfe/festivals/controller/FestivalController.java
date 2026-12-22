@@ -1,9 +1,6 @@
 package com.joyfe.festivals.controller;
 
-import com.joyfe.festivals.dto.ConcertResponse;
-import com.joyfe.festivals.dto.FestivalRequest;
-import com.joyfe.festivals.dto.FestivalResponse;
-import com.joyfe.festivals.dto.FestivalSummaryResponse;
+import com.joyfe.festivals.dto.*;
 import com.joyfe.festivals.service.FestivalService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -57,6 +54,11 @@ public class FestivalController {
     @GetMapping("/{id}/concerts")
     public List<ConcertResponse> getConcerts(@PathVariable Long id) {
         return festivalService.concertsOf(id);
+    }
+
+    @GetMapping("/{id}/stats")
+    public FestivalStatsResponse getStats(@PathVariable Long id) {
+        return festivalService.getStats(id);
     }
 
 }

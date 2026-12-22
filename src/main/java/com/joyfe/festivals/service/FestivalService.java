@@ -1,20 +1,22 @@
 package com.joyfe.festivals.service;
 
-import com.joyfe.festivals.dto.ConcertResponse;
-import com.joyfe.festivals.dto.FestivalRequest;
-import com.joyfe.festivals.dto.FestivalResponse;
-import com.joyfe.festivals.dto.FestivalSummaryResponse;
+import com.joyfe.festivals.dto.*;
 import com.joyfe.festivals.exception.FestivalHasConcertsException;
 import com.joyfe.festivals.exception.FestivalNameAlreadyExistsException;
 import com.joyfe.festivals.exception.FestivalNotFoundException;
 import com.joyfe.festivals.mapper.ConcertMapper;
 import com.joyfe.festivals.mapper.FestivalMapper;
+import com.joyfe.festivals.model.Concert;
+import com.joyfe.festivals.model.ConcertGenre;
 import com.joyfe.festivals.model.Festival;
+import com.joyfe.festivals.model.FestivalStage;
 import com.joyfe.festivals.repository.ConcertRepository;
 import com.joyfe.festivals.repository.FestivalRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class FestivalService {
@@ -72,6 +74,18 @@ public class FestivalService {
         return concertRepository.findByFestivalId(festivalId).stream()
                 .map(concert -> concertMapper.toResponse(concert, festival))
                 .toList();
+    }
+
+    public FestivalStatsResponse getStats(Long festivalId) {
+        Festival festival = getFestival(festivalId);
+        List<Concert> concerts = concertRepository.findByFestivalId(festivalId);
+
+        Map<FestivalStage, Long> concertsByStage = concerts.stream()
+                .collect(Collectors.groupingBy(Concert::stage, Collectors.counting()));
+        Map<ConcertGenre, Long> concertsByGenre = concerts.stream()
+                .collect(Collectors.groupingBy(Concert::genre, Collectors.counting()));
+
+        return festivalMapper.toStatistics(festival, concerts.size(), concertsByStage, concertsByGenre);
     }
 
     private Festival getFestival(Long id) {
