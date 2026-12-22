@@ -1,7 +1,7 @@
 info:
   name: delete festival - 204
   type: http
-  seq: 10
+  seq: 15
 
 http:
   method: DELETE

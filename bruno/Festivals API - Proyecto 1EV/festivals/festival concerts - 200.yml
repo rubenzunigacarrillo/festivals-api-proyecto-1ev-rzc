@@ -1,7 +1,7 @@
 info:
   name: festival concerts - 200
   type: http
-  seq: 13
+  seq: 10
 
 http:
   method: GET
